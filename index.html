@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dompet Hermawan - Pencatat Keuangan Lucu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Fredoka untuk tampilan ramah & membulat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        rosePastel: '#FFF0F3',
+                        roseSoft: '#FFE3E8',
+                        roseCard: '#FFD6DE',
+                        redCherry: '#FF4D6D',
+                        redCrimson: '#C9184A',
+                        redDark: '#800F2F',
+                        creamWarm: '#FFF9FA',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF0F3;
+            background-image: 
+                radial-gradient(#FFB3C1 2px, transparent 2px),
+                radial-gradient(#FFCCD5 2px, #FFF0F3 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #590D22;
+        }
+
+        /* Bentuk kartu awan / membulat menggemaskan */
+        .cute-card {
+            background: #FFFFFF;
+            border: 3px solid #FF8FA3;
+            border-radius: 28px;
+            box-shadow: 0 8px 0 #FFB3C1;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cute-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #FF8FA3;
+        }
+
+        .cloud-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F7 100%);
+            border: 3px solid #FF758F;
+            border-radius: 36px;
+            box-shadow: 0 8px 0 #FFCCD5;
+            position: relative;
+        }
+
+        .cute-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #800F2F;
+        }
+
+        .cute-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #800F2F;
+        }
+
+        .cute-btn-green {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #1B4332;
+        }
+
+        .cute-btn-green:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #1B4332;
+        }
+
+        .cute-input {
+            border: 2px solid #FFB3C1;
+            background-color: #FFF9FA;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .cute-input:focus {
+            outline: none;
+            border-color: #FF4D6D;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.15);
+        }
+
+        /* Animasi melayang pelan untuk dekorasi awan */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Navigasi Lucu -->
+    <aside class="w-full lg:w-72 bg-white border-b-4 lg:border-b-0 lg:border-r-4 border-[#FFB3C1] p-5 flex flex-col justify-between z-10">
+        <div>
+            <!-- Logo Dompet Hermawan -->
+            <div class="flex items-center justify-between lg:justify-start gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                    <!-- SVG Ikon Dompet Menggemaskan -->
+                    <div class="w-14 h-14 bg-[#FFE3E8] rounded-2xl border-2 border-[#FF4D6D] flex items-center justify-center shadow-sm animate-float">
+                        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sayap kecil lucu -->
+                            <path d="M12 28C6 24 4 30 10 34C6 36 8 40 13 38" fill="#FFF0F3" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M52 28C58 24 60 30 54 34C58 36 56 40 51 38" fill="#FFF0F3" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Badan Dompet -->
+                            <rect x="12" y="18" width="40" height="30" rx="10" fill="#FF4D6D" stroke="#800F2F" stroke-width="3"/>
+                            <path d="M12 26H52" stroke="#FF8FA3" stroke-width="2" stroke-dasharray="4 3"/>
+                            <!-- Kancing Dompet -->
+                            <rect x="40" y="29" width="14" height="10" rx="5" fill="#FFB3C1" stroke="#800F2F" stroke-width="2.5"/>
+                            <circle cx="45" cy="34" r="2" fill="#800F2F"/>
+                            <!-- Wajah Lucu -->
+                            <circle cx="24" cy="34" r="2.2" fill="#FFF0F3"/>
+                            <circle cx="34" cy="34" r="2.2" fill="#FFF0F3"/>
+                            <path d="M27 37C28 38.5 30 38.5 31 37" stroke="#FFF0F3" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Pipi merona -->
+                            <ellipse cx="21" cy="36.5" rx="2.5" ry="1.5" fill="#FFCCD5" opacity="0.8"/>
+                            <ellipse cx="37" cy="36.5" rx="2.5" ry="1.5" fill="#FFCCD5" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl leading-tight text-[#C9184A] tracking-wide">DOMPET<br>HERMAWAN</h1>
+                    </div>
+                </div>
+
+                <!-- Tombol Edit Saldo Awal (Mobile) -->
+                <button onclick="openBalanceModal()" class="lg:hidden bg-[#FFE3E8] hover:bg-[#FFCCD5] text-[#C9184A] font-bold text-xs px-3 py-2 rounded-xl border-2 border-[#FF8FA3]">
+                    ⚙️ Atur Saldo
+                </button>
+            </div>
+
+            <!-- Menu Navigasi -->
+            <nav class="hidden lg:flex flex-col gap-2.5 mt-4">
+                <a href="#ringkasan" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FF4D6D] text-white font-bold shadow-md">
+                    <span class="text-xl">🏠</span>
+                    <span>Ringkasan Utama</span>
+                </a>
+                <a href="#form-transaksi" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-[#800F2F] hover:bg-[#FFF0F3] font-bold transition">
+                    <span class="text-xl">✏️</span>
+                    <span>Catat Transaksi</span>
+                </a>
+                <a href="#riwayat-transaksi" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-[#800F2F] hover:bg-[#FFF0F3] font-bold transition">
+                    <span class="text-xl">📜</span>
+                    <span>Riwayat Transaksi</span>
+                </a>
+                <button onclick="openBalanceModal()" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-[#800F2F] hover:bg-[#FFF0F3] font-bold transition text-left w-full">
+                    <span class="text-xl">⚙️</span>
+                    <span>Atur Saldo Awal</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Dekorasi Awan Lucu di Sidebar Bawah -->
+        <div class="hidden lg:block mt-8 bg-[#FFF0F3] p-4 rounded-3xl border-2 border-dashed border-[#FF8FA3] text-center">
+            <div class="flex justify-center mb-2">
+                <svg width="60" height="36" viewBox="0 0 80 48" fill="none">
+                    <path d="M20 40H62C69.732 40 76 33.732 76 26C76 18.732 70.461 12.761 63.368 12.068C60.753 5.134 54.032 0.2 46.15 0.2C36.85 0.2 29.16 7.11 27.95 16.08C26.64 15.64 25.24 15.4 23.78 15.4C16.61 15.4 10.8 21.21 10.8 28.38C10.8 34.8 15.46 40 20 40Z" fill="#FFFFFF" stroke="#FF8FA3" stroke-width="3"/>
+                    <circle cx="36" cy="25" r="2.2" fill="#800F2F"/>
+                    <circle cx="48" cy="25" r="2.2" fill="#800F2F"/>
+                    <path d="M40 28C41 29.5 43 29.5 44 28" stroke="#800F2F" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="32" cy="27.5" rx="2.5" ry="1.5" fill="#FFB3C1"/>
+                    <ellipse cx="52" cy="27.5" rx="2.5" ry="1.5" fill="#FFB3C1"/>
+                </svg>
+            </div>
+            <p class="text-xs font-bold text-[#C9184A]">Semangat menabung ya, Hermawan! ✨</p>
+        </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+        
+        <!-- Header Sapaan -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-white/90 backdrop-blur-sm p-4 sm:px-6 rounded-3xl border-2 border-[#FFB3C1] shadow-sm">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-[#FFE3E8] text-[#C9184A] text-xs font-extrabold px-3 py-1 rounded-full border border-[#FF8FA3]">✨ Keuangan Pribadi</span>
+                    <span id="currentDateBadge" class="text-xs font-bold text-[#A4133C]"></span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#800F2F] mt-1">Halo, Hermawan! 👋</h2>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openBalanceModal()" class="hidden sm:flex items-center gap-2 bg-[#FFF0F3] hover:bg-[#FFE3E8] text-[#C9184A] font-extrabold text-sm px-4 py-2.5 rounded-2xl border-2 border-[#FF8FA3] transition cursor-pointer">
+                    <span>⚙️</span>
+                    <span>Edit Saldo Awal</span>
+                </button>
+                <div class="flex items-center gap-2.5 bg-[#FFE3E8] pl-2 pr-4 py-1.5 rounded-full border-2 border-[#FF758F]">
+                    <div class="w-9 h-9 rounded-full bg-[#FF4D6D] text-white font-display font-bold flex items-center justify-center text-lg shadow-inner">
+                        H
+                    </div>
+                    <span class="font-extrabold text-sm text-[#800F2F]">Hermawan</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notifikasi Toast Lucu -->
+        <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-[#800F2F] text-white px-5 py-3.5 rounded-2xl shadow-xl border-2 border-[#FFB3C1] flex items-center gap-3">
+                <span id="toastIcon" class="text-xl">🎉</span>
+                <span id="toastMessage" class="font-bold text-sm">Transaksi berhasil disimpan!</span>
+            </div>
+        </div>
+
+        <!-- 3 Kartu Ringkasan Utama (Bentuk Awan / Membulat Lucu) -->
+        <section id="ringkasan" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Kartu 1: Saldo Cash -->
+            <div class="cloud-card p-6 flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-center gap-3">
+                        <!-- Ikon Celengan Babi Lucu -->
+                        <div class="w-14 h-14 rounded-2xl bg-[#FFE3E8] border-2 border-[#FF758F] flex items-center justify-center shrink-0">
+                            <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                                <ellipse cx="32" cy="35" rx="20" ry="16" fill="#FF8FA3" stroke="#800F2F" stroke-width="2.5"/>
+                                <path d="M26 21C29 20 35 20 38 21" stroke="#800F2F" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="32" cy="14" r="5" fill="#FFD166" stroke="#800F2F" stroke-width="2"/>
+                                <!-- Telinga -->
+                                <path d="M18 23L14 16L23 20" fill="#FF758F" stroke="#800F2F" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M46 23L50 16L41 20" fill="#FF758F" stroke="#800F2F" stroke-width="2.5" stroke-linejoin="round"/>
+                                <!-- Hidung -->
+                                <ellipse cx="32" cy="37" rx="6" ry="4.5" fill="#FFB3C1" stroke="#800F2F" stroke-width="2"/>
+                                <circle cx="30" cy="37" r="1.2" fill="#800F2F"/>
+                                <circle cx="34" cy="37" r="1.2" fill="#800F2F"/>
+                                <!-- Mata -->
+                                <circle cx="23" cy="32" r="2" fill="#800F2F"/>
+                                <circle cx="41" cy="32" r="2" fill="#800F2F"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold text-[#C9184A] uppercase tracking-wider">Saldo Cash</p>
+                            <p class="text-xs font-semibold text-[#A4133C]">Tunai di dompet</p>
+                        </div>
+                    </div>
+                    <button onclick="openBalanceModal()" title="Edit Saldo Cash" class="text-xs bg-[#FFF0F3] hover:bg-[#FFE3E8] text-[#C9184A] p-2 rounded-xl border border-[#FFB3C1] transition">
+                        ✏️
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <h3 id="displaySaldoCash" class="font-display text-2xl sm:text-3xl font-bold text-[#800F2F] tracking-tight">Rp 0</h3>
+                </div>
+            </div>
+
+            <!-- Kartu 2: Saldo Bank (Tanpa Planet, Ikon Bank Lucu) -->
+            <div class="cloud-card p-6 flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-center gap-3">
+                        <!-- Ikon Gedung Bank Lucu dengan Wajah Tersenyum -->
+                        <div class="w-14 h-14 rounded-2xl bg-[#FFE3E8] border-2 border-[#FF758F] flex items-center justify-center shrink-0">
+                            <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                                <!-- Atap Bank -->
+                                <path d="M10 24L32 10L54 24H10Z" fill="#FF4D6D" stroke="#800F2F" stroke-width="2.5" stroke-linejoin="round"/>
+                                <!-- Badan Bank -->
+                                <rect x="14" y="24" width="36" height="24" fill="#FFF0F3" stroke="#800F2F" stroke-width="2.5"/>
+                                <!-- Pilar -->
+                                <line x1="20" y1="24" x2="20" y2="48" stroke="#FFB3C1" stroke-width="3"/>
+                                <line x1="44" y1="24" x2="44" y2="48" stroke="#FFB3C1" stroke-width="3"/>
+                                <!-- Alas Bank -->
+                                <rect x="10" y="48" width="44" height="6" rx="3" fill="#FF8FA3" stroke="#800F2F" stroke-width="2.5"/>
+                                <!-- Wajah Lucu di Tengah -->
+                                <circle cx="27" cy="35" r="2" fill="#800F2F"/>
+                                <circle cx="37" cy="35" r="2" fill="#800F2F"/>
+                                <path d="M30 38C31 39.5 33 39.5 34 38" stroke="#800F2F" stroke-width="2" stroke-linecap="round"/>
+                                <ellipse cx="24" cy="37.5" rx="2" ry="1.2" fill="#FF8FA3"/>
+                                <ellipse cx="40" cy="37.5" rx="2" ry="1.2" fill="#FF8FA3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold text-[#C9184A] uppercase tracking-wider">Saldo Bank</p>
+                            <p class="text-xs font-semibold text-[#A4133C]">Rekening Tabungan</p>
+                        </div>
+                    </div>
+                    <button onclick="openBalanceModal()" title="Edit Saldo Bank" class="text-xs bg-[#FFF0F3] hover:bg-[#FFE3E8] text-[#C9184A] p-2 rounded-xl border border-[#FFB3C1] transition">
+                        ✏️
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <h3 id="displaySaldoBank" class="font-display text-2xl sm:text-3xl font-bold text-[#800F2F] tracking-tight">Rp 0</h3>
+                </div>
+            </div>
+
+            <!-- Kartu 3: Total Pengeluaran -->
+            <div class="cloud-card p-6 flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-center gap-3">
+                        <!-- Ikon Koin Cemberut Lucu dengan Plester -->
+                        <div class="w-14 h-14 rounded-2xl bg-[#FFE3E8] border-2 border-[#FF758F] flex items-center justify-center shrink-0">
+                            <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="20" fill="#FF758F" stroke="#800F2F" stroke-width="2.5"/>
+                                <circle cx="32" cy="32" r="15" stroke="#FFCCD5" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <!-- Plester kecil lucu -->
+                                <rect x="36" y="16" width="12" height="6" rx="2" transform="rotate(30 36 16)" fill="#FFF0F3" stroke="#800F2F" stroke-width="1.8"/>
+                                <!-- Mata sedih imut -->
+                                <path d="M23 30L27 32" stroke="#800F2F" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M41 30L37 32" stroke="#800F2F" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="25" cy="34" r="2" fill="#800F2F"/>
+                                <circle cx="39" cy="34" r="2" fill="#800F2F"/>
+                                <!-- Mulut cemberut -->
+                                <path d="M28 41C30 38.5 34 38.5 36 41" stroke="#800F2F" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold text-[#C9184A] uppercase tracking-wider">Total Pengeluaran</p>
+                            <p class="text-xs font-semibold text-[#A4133C]">Akumulasi belanja</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <h3 id="displayTotalPengeluaran" class="font-display text-2xl sm:text-3xl font-bold text-[#C9184A] tracking-tight">Rp 0</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dua Formulir Berdampingan: Catat Pengeluaran & Catat Pemasukan -->
+        <section id="form-transaksi" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            
+            <!-- Form 1: Catat Pengeluaran -->
+            <div class="cute-card p-6">
+                <div class="flex items-center justify-between mb-5 pb-3 border-b-2 border-[#FFE3E8]">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">🛍️</span>
+                        <h3 class="font-display text-xl font-bold text-[#C9184A]">Catat Pengeluaran</h3>
+                    </div>
+                    <!-- Ikon Awan Hujan Lucu -->
+                    <svg width="42" height="32" viewBox="0 0 64 48" fill="none">
+                        <path d="M16 32H48C54.6 32 60 26.6 60 20C60 13.8 55.3 8.7 49.2 8.1C47 2.2 41.3 -2 34.6 -2C26.7 -2 20.1 3.9 19.1 11.5C18 11.1 16.8 10.9 15.6 10.9C9.5 10.9 4.6 15.8 4.6 21.9C4.6 27.4 8.6 32 16 32Z" transform="translate(0,4)" fill="#FFCCD5" stroke="#C9184A" stroke-width="2.5"/>
+                        <circle cx="27" cy="23" r="1.8" fill="#800F2F"/>
+                        <circle cx="37" cy="23" r="1.8" fill="#800F2F"/>
+                        <path d="M30 27C31 25.5 33 25.5 34 27" stroke="#800F2F" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="22" y1="39" x2="20" y2="44" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="32" y1="39" x2="30" y2="44" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="42" y1="39" x2="40" y2="44" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <form id="expenseForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Nama Item</label>
+                            <input type="text" id="expName" required placeholder="Misal: Bensin, Kopi" class="cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Harga (Rp)</label>
+                            <input type="text" inputmode="numeric" id="expAmount" required placeholder="Misal: 12.000" class="currency-input cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Kategori</label>
+                            <select id="expCategory" class="cute-input w-full px-3.5 py-2.5 text-sm font-bold text-[#590D22]">
+                                <option value="Makan & Minum">🍜 Makan & Minum</option>
+                                <option value="Transportasi">⛽ Transportasi</option>
+                                <option value="Belanja">🛒 Belanja</option>
+                                <option value="Tagihan">🧾 Tagihan</option>
+                                <option value="Lainnya">✨ Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Sumber Dana</label>
+                            <select id="expSource" class="cute-input w-full px-3.5 py-2.5 text-sm font-bold text-[#590D22]">
+                                <option value="cash">🐷 Saldo Cash</option>
+                                <option value="bank">🏦 Saldo Bank</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Tanggal</label>
+                        <input type="date" id="expDate" required class="cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                    </div>
+
+                    <button type="submit" class="cute-btn w-full bg-[#C9184A] hover:bg-[#A4133C] text-white font-display font-bold text-base py-3 rounded-2xl mt-2 cursor-pointer flex items-center justify-center gap-2">
+                        <span>•ᴗ• Simpan Pengeluaran •ᴗ•</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Form 2: Catat Pemasukan -->
+            <div class="cute-card p-6">
+                <div class="flex items-center justify-between mb-5 pb-3 border-b-2 border-[#FFE3E8]">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💰</span>
+                        <h3 class="font-display text-xl font-bold text-[#800F2F]">Catat Pemasukan</h3>
+                    </div>
+                    <!-- Ikon Matahari Tersenyum Lucu -->
+                    <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="16" fill="#FF758F" stroke="#800F2F" stroke-width="2.5"/>
+                        <line x1="32" y1="6" x2="32" y2="11" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="32" y1="53" x2="32" y2="58" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="6" y1="32" x2="11" y2="32" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="53" y1="32" x2="58" y2="32" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="14" y1="14" x2="18" y2="18" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="46" y1="46" x2="50" y2="50" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="50" y1="14" x2="46" y2="18" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="18" y1="46" x2="14" y2="50" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="27" cy="30" r="2" fill="#800F2F"/>
+                        <circle cx="37" cy="30" r="2" fill="#800F2F"/>
+                        <path d="M29 35C30.5 37 33.5 37 35 35" stroke="#800F2F" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <form id="incomeForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Keterangan</label>
+                            <input type="text" id="incName" required placeholder="Misal: Gaji, Bonus" class="cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Jumlah (Rp)</label>
+                            <input type="text" inputmode="numeric" id="incAmount" required placeholder="Misal: 1.500.000" class="currency-input cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Kategori</label>
+                            <select id="incCategory" class="cute-input w-full px-3.5 py-2.5 text-sm font-bold text-[#590D22]">
+                                <option value="Gaji">💼 Gaji</option>
+                                <option value="Bonus">🎁 Bonus</option>
+                                <option value="Hasil Usaha">🏪 Hasil Usaha</option>
+                                <option value="Investasi">📈 Investasi</option>
+                                <option value="Lainnya">🌟 Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Tujuan Dana</label>
+                            <select id="incTarget" class="cute-input w-full px-3.5 py-2.5 text-sm font-bold text-[#590D22]">
+                                <option value="bank">🏦 Saldo Bank</option>
+                                <option value="cash">🐷 Saldo Cash</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">Tanggal</label>
+                        <input type="date" id="incDate" required class="cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                    </div>
+
+                    <button type="submit" class="cute-btn-green w-full bg-[#2D6A4F] hover:bg-[#1B4332] text-white font-display font-bold text-base py-3 rounded-2xl mt-2 cursor-pointer flex items-center justify-center gap-2">
+                        <span>•ᴗ• Simpan Pemasukan •ᴗ•</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Daftar Riwayat Transaksi Terakhir -->
+        <section id="riwayat-transaksi" class="cute-card p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-[#FFE3E8]">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">📋</span>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-[#800F2F]">Riwayat Transaksi Terakhir</h3>
+                        <p class="text-xs font-semibold text-[#A4133C]">Daftar pemasukan dan pengeluaran yang sudah dicatat</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="filterType" onchange="renderTransactions()" class="cute-input px-3 py-1.5 text-xs font-bold text-[#800F2F]">
+                        <option value="all">Semua Transaksi</option>
+                        <option value="expense">Pengeluaran Saja</option>
+                        <option value="income">Pemasukan Saja</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Kontainer Daftar Transaksi -->
+            <div id="transactionList" class="space-y-3">
+                <!-- Item transaksi akan dirender via JavaScript -->
+            </div>
+
+            <!-- State Kosong -->
+            <div id="emptyState" class="hidden text-center py-10">
+                <div class="text-4xl mb-2">🌸</div>
+                <p class="font-display font-bold text-lg text-[#C9184A]">Belum ada catatan transaksi nih!</p>
+                <p class="text-xs font-semibold text-[#A4133C]">Yuk mulai catat pengeluaran atau pemasukan pertamamu di atas.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Pengaturan Saldo Awal -->
+    <div id="balanceModal" class="fixed inset-0 bg-[#590D22]/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="cute-card max-w-md w-full p-6 bg-white relative animate-fade-in">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b-2 border-[#FFE3E8]">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">⚙️</span>
+                    <h3 class="font-display text-xl font-bold text-[#800F2F]">Atur Saldo Awal</h3>
+                </div>
+                <button onclick="closeBalanceModal()" class="w-8 h-8 rounded-full bg-[#FFE3E8] text-[#C9184A] font-bold hover:bg-[#FFCCD5]">✕</button>
+            </div>
+
+            <p class="text-xs font-semibold text-[#A4133C] mb-4">
+                Sesuaikan nominal Saldo Cash dan Saldo Bank kamu saat ini secara langsung.
+            </p>
+
+            <form id="balanceForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">🐷 Nominal Saldo Cash (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inputInitialCash" required placeholder="Misal: 1.500.000" class="currency-input cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-[#800F2F] uppercase mb-1.5">🏦 Nominal Saldo Bank (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inputInitialBank" required placeholder="Misal: 5.000.000" class="currency-input cute-input w-full px-4 py-2.5 text-sm font-bold text-[#590D22]">
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeBalanceModal()" class="w-1/2 py-2.5 rounded-2xl border-2 border-[#FFB3C1] text-[#800F2F] font-bold text-sm hover:bg-[#FFF0F3]">
+                        Batal
+                    </button>
+                    <button type="submit" class="cute-btn w-1/2 bg-[#FF4D6D] hover:bg-[#C9184A] text-white font-display font-bold text-sm py-2.5 rounded-2xl">
+                        Simpan Saldo
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-5 pt-4 border-t-2 border-dashed border-[#FFE3E8] text-center">
+                <button type="button" onclick="resetAllData()" class="text-xs font-bold text-[#C9184A] hover:underline">
+                    🔄 Reset Semua Data ke Awal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kunci penyimpanan localStorage
+        const STORAGE_KEY = 'dompet_hermawan_data_v1';
+
+        // Data default awal jika belum ada di browser
+        const defaultData = {
+            cashBalance: 1500000,
+            bankBalance: 5000000,
+            transactions: [
+                {
+                    id: 1700000001,
+                    type: 'expense',
+                    name: 'Bensin Pertalite',
+                    amount: 50000,
+                    category: 'Transportasi',
+                    account: 'cash',
+                    date: new Date().toISOString().split('T')[0]
+                },
+                {
+                    id: 1700000002,
+                    type: 'income',
+                    name: 'Bonus Proyek',
+                    amount: 750000,
+                    category: 'Bonus',
+                    account: 'bank',
+                    date: new Date().toISOString().split('T')[0]
+                }
+            ]
+        };
+
+        let appState = loadData();
+
+        // Memuat data dari localStorage
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
+        // Menyimpan data ke localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Gagal menyimpan data:', e);
+            }
+        }
+
+        // Format angka ke Rupiah Indonesia
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // Format angka ribuan dengan pemisah titik (tanpa simbol Rp) untuk kolom input
+        function formatRibuan(angka) {
+            if (angka === '' || angka === null || angka === undefined) return '';
+            const cleanDigits = String(angka).replace(/\D/g, '');
+            if (!cleanDigits) return '';
+            return Number(cleanDigits).toLocaleString('id-ID');
+        }
+
+        // Mengubah string berformat titik (misal "12.000" atau "1.500.000") menjadi angka utuh (12000 / 1500000)
+        function parseRupiahInput(value) {
+            if (typeof value === 'number') return value;
+            if (!value) return 0;
+            const cleanString = String(value).replace(/\./g, '').replace(/\D/g, '');
+            return cleanString ? parseInt(cleanString, 10) : 0;
+        }
+
+        // Pasang pemformatan ribuan otomatis pada semua kolom nominal uang
+        function setupCurrencyInputs() {
+            const currencyInputs = document.querySelectorAll('.currency-input');
+            currencyInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const rawDigits = this.value.replace(/\D/g, '');
+                    this.value = rawDigits ? Number(rawDigits).toLocaleString('id-ID') : '';
+                });
+            });
+        }
+
+        // Format tanggal Indonesia yang ramah
+        function formatTanggal(dateString) {
+            if (!dateString) return '-';
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        // Menampilkan notifikasi toast
+        function showToast(message, icon = '🎉') {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Memperbarui tampilan kartu ringkasan saldo
+        function updateSummaryCards() {
+            document.getElementById('displaySaldoCash').textContent = formatRupiah(appState.cashBalance);
+            document.getElementById('displaySaldoBank').textContent = formatRupiah(appState.bankBalance);
+
+            // Hitung total pengeluaran dari seluruh riwayat pengeluaran
+            const totalExpense = appState.transactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, item) => sum + Number(item.amount), 0);
+
+            document.getElementById('displayTotalPengeluaran').textContent = formatRupiah(totalExpense);
+        }
+
+        // Mendapatkan emoji kategori
+        function getCategoryBadge(category) {
+            const icons = {
+                'Makan & Minum': '🍜',
+                'Transportasi': '⛽',
+                'Belanja': '🛒',
+                'Tagihan': '🧾',
+                'Gaji': '💼',
+                'Bonus': '🎁',
+                'Hasil Usaha': '🏪',
+                'Investasi': '📈',
+                'Lainnya': '✨'
+            };
+            const icon = icons[category] || '📌';
+            return `${icon} ${category}`;
+        }
+
+        // Render daftar riwayat transaksi
+        function renderTransactions() {
+            const listEl = document.getElementById('transactionList');
+            const emptyEl = document.getElementById('emptyState');
+            const filter = document.getElementById('filterType').value;
+
+            // Urutkan transaksi terbaru di paling atas
+            const sorted = [...appState.transactions].sort((a, b) => {
+                if (b.date !== a.date) return b.date.localeCompare(a.date);
+                return b.id - a.id;
+            });
+
+            const filtered = sorted.filter(item => {
+                if (filter === 'all') return true;
+                return item.type === filter;
+            });
+
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            } else {
+                emptyEl.classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const isExpense = item.type === 'expense';
+                const accountLabel = item.account === 'cash' ? '🐷 Saldo Cash' : '🏦 Saldo Bank';
+                const amountColor = isExpense ? 'text-[#C9184A]' : 'text-[#2D6A4F]';
+                const amountPrefix = isExpense ? '- ' : '+ ';
+                const bgBadge = isExpense ? 'bg-[#FFE3E8] text-[#C9184A]' : 'bg-[#D8F3DC] text-[#1B4332]';
+
+                const row = document.createElement('div');
+                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#FFF9FA] border-2 border-[#FFCCD5] hover:border-[#FF758F] transition';
+
+                row.innerHTML = `
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl ${isExpense ? 'bg-[#FFE3E8]' : 'bg-[#D8F3DC]'} flex items-center justify-center text-xl shrink-0">
+                            ${isExpense ? '🛍️' : '💰'}
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-base text-[#590D22]">${escapeHtml(item.name)}</h4>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${bgBadge}">
+                                    ${getCategoryBadge(item.category)}
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#FFB3C1] text-[#800F2F]">
+                                    ${accountLabel}
+                                </span>
+                                <span class="text-xs font-semibold text-[#A4133C]">
+                                    📅 ${formatTanggal(item.date)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#FFE3E8]">
+                        <span class="font-display font-bold text-lg ${amountColor}">
+                            ${amountPrefix}${formatRupiah(item.amount)}
+                        </span>
+                        <button onclick="deleteTransaction(${item.id})" title="Hapus Transaksi" class="px-3 py-1.5 rounded-xl bg-[#FFE3E8] hover:bg-[#FF4D6D] text-[#C9184A] hover:text-white font-bold text-xs transition cursor-pointer">
+                            🗑️ Hapus
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        // Mencegah XSS pada input teks
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Handler Submit Pengeluaran
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('expName').value.trim();
+            const amount = parseRupiahInput(document.getElementById('expAmount').value);
+            const category = document.getElementById('expCategory').value;
+            const source = document.getElementById('expSource').value;
+            const date = document.getElementById('expDate').value;
+
+            if (!name || amount <= 0) {
+                showToast('Masukkan nama item dan nominal yang valid ya!', '⚠️');
+                return;
+            }
+
+            // Kurangi saldo sesuai sumber dana
+            if (source === 'cash') {
+                appState.cashBalance -= amount;
+            } else {
+                appState.bankBalance -= amount;
+            }
+
+            // Tambahkan ke riwayat
+            appState.transactions.push({
+                id: Date.now(),
+                type: 'expense',
+                name: name,
+                amount: amount,
+                category: category,
+                account: source,
+                date: date
+            });
+
+            saveData();
+            updateSummaryCards();
+            renderTransactions();
+
+            // Reset input nama & harga
+            document.getElementById('expName').value = '';
+            document.getElementById('expAmount').value = '';
+            showToast(`Pengeluaran "${name}" (${formatRupiah(amount)}) dicatat!`, '🛍️');
+        });
+
+        // Handler Submit Pemasukan
+        document.getElementById('incomeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('incName').value.trim();
+            const amount = parseRupiahInput(document.getElementById('incAmount').value);
+            const category = document.getElementById('incCategory').value;
+            const target = document.getElementById('incTarget').value;
+            const date = document.getElementById('incDate').value;
+
+            if (!name || amount <= 0) {
+                showToast('Masukkan keterangan dan nominal yang valid ya!', '⚠️');
+                return;
+            }
+
+            // Tambah saldo sesuai tujuan dana
+            if (target === 'cash') {
+                appState.cashBalance += amount;
+            } else {
+                appState.bankBalance += amount;
+            }
+
+            // Tambahkan ke riwayat
+            appState.transactions.push({
+                id: Date.now(),
+                type: 'income',
+                name: name,
+                amount: amount,
+                category: category,
+                account: target,
+                date: date
+            });
+
+            saveData();
+            updateSummaryCards();
+            renderTransactions();
+
+            // Reset input keterangan & jumlah
+            document.getElementById('incName').value = '';
+            document.getElementById('incAmount').value = '';
+            showToast(`Pemasukan "${name}" (${formatRupiah(amount)}) ditambahkan!`, '💰');
+        });
+
+        // Menghapus transaksi & mengembalikan saldo
+        function deleteTransaction(id) {
+            const index = appState.transactions.findIndex(t => t.id === id);
+            if (index === -1) return;
+
+            const tx = appState.transactions[index];
+
+            // Kembalikan saldo sesuai jenis transaksi
+            if (tx.type === 'expense') {
+                if (tx.account === 'cash') appState.cashBalance += Number(tx.amount);
+                else appState.bankBalance += Number(tx.amount);
+            } else {
+                if (tx.account === 'cash') appState.cashBalance -= Number(tx.amount);
+                else appState.bankBalance -= Number(tx.amount);
+            }
+
+            appState.transactions.splice(index, 1);
+            saveData();
+            updateSummaryCards();
+            renderTransactions();
+            showToast('Transaksi dihapus & saldo disesuaikan!', '🔄');
+        }
+
+        // Kontrol Modal Atur Saldo Awal
+        function openBalanceModal() {
+            document.getElementById('inputInitialCash').value = formatRibuan(appState.cashBalance);
+            document.getElementById('inputInitialBank').value = formatRibuan(appState.bankBalance);
+            const modal = document.getElementById('balanceModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBalanceModal() {
+            const modal = document.getElementById('balanceModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('balanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newCash = parseRupiahInput(document.getElementById('inputInitialCash').value);
+            const newBank = parseRupiahInput(document.getElementById('inputInitialBank').value);
+
+            appState.cashBalance = newCash;
+            appState.bankBalance = newBank;
+
+            saveData();
+            updateSummaryCards();
+            closeBalanceModal();
+            showToast('Saldo Cash & Bank berhasil diperbarui!', '✨');
+        });
+
+        function resetAllData() {
+            appState = {
+                cashBalance: 0,
+                bankBalance: 0,
+                transactions: []
+            };
+            saveData();
+            updateSummaryCards();
+            renderTransactions();
+            closeBalanceModal();
+            showToast('Semua data telah direset ke 0!', '🧹');
+        }
+
+        // Inisialisasi halaman saat dimuat
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('expDate').value = today;
+            document.getElementById('incDate').value = today;
+
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('currentDateBadge').textContent = new Date().toLocaleDateString('id-ID', options);
+
+            setupCurrencyInputs();
+            updateSummaryCards();
+            renderTransactions();
+        };
+    </script>
+</body>
+</html>
